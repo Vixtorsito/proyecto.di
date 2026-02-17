@@ -9,6 +9,7 @@
         mc:Ignorable="d"
         WindowState="Maximized"
         TitleBarHeight="40"
+        WindowTitleBrush="#2B2A4C"
         Title="MainWindow" Height="450" Width="800">
 
     <mah:MetroWindow.RightWindowCommands>
@@ -56,7 +57,7 @@
                         </mah:HamburgerMenuImageItem.Thumbnail>
                     </mah:HamburgerMenuImageItem>
 
-                    <mah:HamburgerMenuImageItem Label="Administración" ToolTip="Administración">
+                    <mah:HamburgerMenuImageItem Label="Administración" ToolTip="Administración" Tag="Administracion">
                         <mah:HamburgerMenuImageItem.Thumbnail>
                             <BitmapImage UriSource="/Recursos/Iconos/administracion.png" />
                         </mah:HamburgerMenuImageItem.Thumbnail>

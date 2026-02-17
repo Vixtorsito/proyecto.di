@@ -58,6 +58,19 @@ namespace di.proyecto.clase._2025.Frontend.Dialogos
 
         }
 
+        private void btnLimpiarFiltros_Click(object sender, RoutedEventArgs e)
+        {
+            _mvArticulo.LimpiarFiltros();
+        }
 
+        private void cbTipoArticulo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            _mvArticulo.Filtrar();
+        }
+
+        private void txtNombreModelo_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            _mvArticulo.Filtrar();
+        }
     }
 }

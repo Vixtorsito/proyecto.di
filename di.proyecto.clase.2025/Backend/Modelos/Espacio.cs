@@ -39,4 +39,8 @@ public partial class Espacio
     [ForeignKey("Padre")]
     [InverseProperty("InversePadreNavigation")]
     public virtual Espacio? PadreNavigation { get; set; }
+
+    override
+    public string ToString()
+    { return Nombre; }
 }

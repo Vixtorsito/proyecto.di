@@ -49,4 +49,8 @@ public partial class Modeloarticulo : ValidatableViewModel
     [ForeignKey("Tipo")]
     [InverseProperty("Modeloarticulos")]
     public virtual Tipoarticulo? TipoNavigation { get; set; }
+
+    override
+    public string ToString()
+    { return Nombre; }
 }

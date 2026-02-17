@@ -48,7 +48,7 @@ namespace di.proyecto.clase._2025
             // de cada repositorio por cada petición
             // Esto es útil para evitar problemas de concurrencia
             services.AddScoped<IGenericRepository<Tipoarticulo>, TipoArticuloRepository>();
-            services.AddScoped<IGenericRepository<Modeloarticulo>, ModeloArticuloRespository>();
+            services.AddScoped<IGenericRepository<Modeloarticulo>, ModeloArticuloRepository>();
             services.AddScoped<IGenericRepository<Articulo>, ArticuloRepository>();
             services.AddScoped<IGenericRepository<Usuario>, UsuarioRepository>();
             services.AddScoped<IGenericRepository<Departamento>, DepartamentoRepository>();
@@ -60,7 +60,7 @@ namespace di.proyecto.clase._2025
             // Registramos los servicios específicos
             services.AddScoped<UsuarioRepository>();
             services.AddScoped<ArticuloRepository>();
-            services.AddScoped<ModeloArticuloRespository>();
+            services.AddScoped<ModeloArticuloRepository>();
             services.AddScoped<TipoArticuloRepository>();
             services.AddScoped<DepartamentoRepository>();
             services.AddScoped<EspacioRepository>();
@@ -75,7 +75,9 @@ namespace di.proyecto.clase._2025
             services.AddTransient<DialogoModeloArticulo>();
             services.AddTransient<DialogoArticulo>();
             services.AddTransient<DialogoUsuario>();
-
+            services.AddTransient<UCAdministracion>();
+            services.AddTransient<UCArbolEspacios>();
+            services.AddTransient<UCArbolDepartamentos>();
             services.AddTransient<UCListadoModelos>();
             services.AddTransient<UCListadoArticulos>();
             services.AddTransient<UCListadoUsuarios>();
@@ -83,6 +85,8 @@ namespace di.proyecto.clase._2025
             //MVVM
             services.AddTransient<MVArticulo>();
             services.AddTransient<MVUsuario>();
+            services.AddTransient<MVEspacios>();
+            services.AddTransient<MVDepartamentos>();
         }
 
         protected override void OnStartup(StartupEventArgs e)

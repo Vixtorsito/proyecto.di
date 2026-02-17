@@ -4,58 +4,115 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:di.proyecto.clase._2025.Frontend.Dialogos"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded">
     <DockPanel>
+
+        <!-- TÍTULO -->
         <Grid DockPanel.Dock="Top">
-            <TextBlock Text="LISTADO DE MODELOS DE ARTÍCULO" 
-                       FontSize="25" FontWeight="Bold" 
-                       HorizontalAlignment="Center" 
-                       Margin="20"
-                       Foreground="Purple"/>
+            <TextBlock Text="LISTADO DE MODELOS DE ARTÍCULO"
+                   FontSize="25"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="20"
+                   Foreground="#2B2A4C"/>
         </Grid>
+
+        <!-- FILTROS -->
+        <Grid DockPanel.Dock="Top" Margin="10,0,10,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" Grid.Row="1">
+                <TextBlock Text="Filtros:"
+                       Margin="10"
+                       Foreground="#2B2A4C"/>
+
+                <ComboBox DisplayMemberPath="Nombre"
+                      ItemsSource="{Binding listaTiposArticulos}"
+                      SelectedItem="{Binding tipoArticuloSeleccionado}"
+                      Margin="0,10,10,10"
+                      Width="170"
+                      Style="{StaticResource MahApps.Styles.ComboBox}"
+                      x:Name="cbTipoArticulo"
+                      SelectionChanged="cbTipoArticulo_SelectionChanged"
+                      mah:TextBoxHelper.Watermark="Selecciona un tipo"/>
+
+                <TextBox Width="180"
+                     Margin="10"
+                     Style="{StaticResource MahApps.Styles.TextBox}"
+                     mah:TextBoxHelper.Watermark="Escribe el nombre del modelo"
+                     Text="{Binding textoNombre, UpdateSourceTrigger=PropertyChanged}"
+                     x:Name="txtNombreModelo"
+                     TextChanged="txtNombreModelo_TextChanged"/>
+
+                <Button Content="X"
+                    Margin="10"
+                    x:Name="btnLimpiarFiltros"
+                    Click="btnLimpiarFiltros_Click"
+                    Style="{StaticResource MahApps.Styles.Button}"
+                    Background="#2B2A4C"
+                    Foreground="White"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- LISTADO GRANDE -->
         <Grid>
             <DataGrid ItemsSource="{Binding listaModelosArticulos}"
-                      IsReadOnly="True"
-                      SelectedItem="{Binding modeloArticulo}"
-                      AutoGenerateColumns="False"
-                      CanUserAddRows="False"
-                      ColumnWidth="*">
+                  IsReadOnly="True"
+                  SelectedItem="{Binding modeloArticulo}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  ColumnWidth="*">
+
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="NOMBRE DEL MODELO" Binding="{Binding Nombre}"/>
-                    <DataGridTemplateColumn Header="MARCA - MODELO" >
+                    <DataGridTextColumn Header="NOMBRE DEL MODELO"
+                                    Binding="{Binding Nombre}"/>
+
+                    <DataGridTemplateColumn Header="MARCA - MODELO">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <StackPanel Orientation="Horizontal" >
+                                <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="{Binding Marca}" FontWeight="Bold"/>
-                                    <TextBlock Text=" - " />
-                                    <TextBlock Text="{Binding Modelo}" />
+                                    <TextBlock Text=" - "/>
+                                    <TextBlock Text="{Binding Modelo}"/>
                                 </StackPanel>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    
-                    <DataGridTextColumn Header="CANTIDAD DE ARTÍCULOS" Binding="{Binding Articulos.Count}"/>
-                    <DataGridTextColumn Header="TIPO DE ARTÍCULO" Binding="{Binding TipoNavigation.Nombre}"/>
-                    <DataGridTextColumn Header="DESCRIPCION" Binding="{Binding Descripcion}"/>
-                    
+
+                    <DataGridTextColumn Header="CANTIDAD DE ARTÍCULOS"
+                                    Binding="{Binding Articulos.Count}"/>
+
+                    <DataGridTextColumn Header="TIPO DE ARTÍCULO"
+                                    Binding="{Binding TipoNavigation.Nombre}"/>
+
+                    <DataGridTextColumn Header="DESCRIPCIÓN"
+                                    Binding="{Binding Descripcion}"/>
                 </DataGrid.Columns>
+
                 <DataGrid.ContextMenu>
                     <ContextMenu>
                         <MenuItem Header="Editar Modelo" Click="EditarModelo_Click">
                             <MenuItem.Icon>
-                                <Image Source="/Recursos/Iconos/editar.png" />
+                                <Image Source="/Recursos/Iconos/editar.png"/>
                             </MenuItem.Icon>
                         </MenuItem>
 
                         <MenuItem Header="Eliminar Modelo" Click="EliminarModelo_Click">
                             <MenuItem.Icon>
-                                <Image Source="/Recursos/Iconos/borrar.png" />
+                                <Image Source="/Recursos/Iconos/borrar.png"/>
                             </MenuItem.Icon>
                         </MenuItem>
                     </ContextMenu>
                 </DataGrid.ContextMenu>
+
             </DataGrid>
         </Grid>
+
     </DockPanel>
+
 </UserControl>

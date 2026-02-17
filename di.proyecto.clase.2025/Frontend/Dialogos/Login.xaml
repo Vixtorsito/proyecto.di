@@ -39,7 +39,7 @@
           Content="LOGIN"
           Margin="30,20,30,0"
           Style="{StaticResource MaterialDesignRaisedButton}"
-          Background="Indigo"
+          Background="#2B2A4C"
           Foreground="White"
                 IsDefault="true"/>
 

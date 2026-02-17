@@ -1,4 +1,5 @@
-﻿using di.proyecto.clase._2025.MVVM;
+﻿using di.proyecto.clase._2025.Backend.Modelos;
+using di.proyecto.clase._2025.MVVM;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -57,6 +58,14 @@ namespace di.proyecto.clase._2025.Frontend.Dialogos
 
         }
 
+        private void btnFiltrar_Click(object sender, RoutedEventArgs e)
+        {
+            _mvArticulo.Filtrar();
+        }
 
+        private void btnLimpiarFiltros_Click(object sender, RoutedEventArgs e)
+        {
+            _mvArticulo.LimpiarFiltros();
+        }
     }
 }

@@ -18,7 +18,7 @@
         </Grid.RowDefinitions>
 
 
-        <Grid Grid.ColumnSpan="2" Background="Purple">
+        <Grid Grid.ColumnSpan="2" Background="#2B2A4C">
             <TextBlock Text="AÑADIR ARTÍCULO" Foreground="White" HorizontalAlignment="Center" FontSize="25" Margin="20"/>
         </Grid>
 
@@ -124,7 +124,7 @@
        Content="GUARDAR"
        Margin="620,0,10,0"
        Style="{StaticResource MaterialDesignRaisedButton}"
-       Background="Indigo"
+       Background="#2B2A4C"
        Foreground="White"
         Grid.Row="4" Grid.Column="1" Click="btnGuardarArticulo_Click" />
 

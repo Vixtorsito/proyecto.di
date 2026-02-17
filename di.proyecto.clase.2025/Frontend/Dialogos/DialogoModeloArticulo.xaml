@@ -27,7 +27,7 @@
         </Grid.ColumnDefinitions>
         <!-- Poner como inputs los campos que tiene ModeloArticulo -->
         <!-- usar metro window y mismo formato que la principal -->
-        <Grid Grid.ColumnSpan="2" Background="Purple">
+        <Grid Grid.ColumnSpan="2" Background="#2B2A4C">
             <TextBlock Text="AÑADIR MODELO ARTÍCULO" Foreground="White" HorizontalAlignment="Center" FontSize="25" Margin="20"/>
         </Grid>
 
@@ -72,7 +72,7 @@
           Content="GUARDAR"
           Margin="260,0,10,0"
           Style="{StaticResource MaterialDesignRaisedButton}"
-          Background="Indigo"
+          Background="#2B2A4C"
           Foreground="White"
           Grid.Row="8" Grid.Column="1" 
           Click="btnGuardarModeloArticulo_Click"

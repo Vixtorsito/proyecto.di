@@ -14,7 +14,7 @@
                        FontSize="25" FontWeight="Bold" 
                        HorizontalAlignment="Center" 
                        Margin="20"
-                       Foreground="Purple"/>
+                       Foreground="#2B2A4C"/>
         </Grid>
         <Grid>
             <DataGrid ItemsSource="{Binding listaUsuarios}"

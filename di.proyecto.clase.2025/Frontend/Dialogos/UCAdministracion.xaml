@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="di.proyecto.clase._2025.Frontend.Dialogos.UCAdministracion"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mat="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:local="clr-namespace:di.proyecto.clase._2025.Frontend.Dialogos"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <DockPanel>
+        <Grid DockPanel.Dock="Top">
+            <ToolBar>
+
+                <Button x:Name="btnAddEspacios" Click="btnAddEspacios_Click">
+                    <StackPanel>
+                        <TextBlock Text="Añadir Espacios" VerticalAlignment="Center" Margin="0,0,0,5"/>
+                        <mat:PackIcon Kind="Add" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="btnArbolEspacios" Click="btnArbolEspacios_Click" >
+                    <StackPanel>
+                        <TextBlock Text="Arbol de Espacios" VerticalAlignment="Center" Margin="0,0,0,5"/>
+                        <mat:PackIcon Kind="FileTree" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="btnArbolDepartamentos" Click="btnArbolDepartamentos_Click" >
+                    <StackPanel>
+                        <TextBlock Text="Arbol de Departamentos" VerticalAlignment="Center" Margin="0,0,0,5"/>
+                        <mat:PackIcon Kind="FileTree" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </ToolBar>
+
+        </Grid>
+
+
+        <Grid x:Name="panelCentral">
+
+
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -20,13 +20,17 @@ namespace di.proyecto.clase._2025
     {
         //private Login _ventanaLogin;
         private UCArticulos _ucArticulos;
-        private UCUsuarios _ucUsuario;
-        public MainWindow(UCArticulos ucArticulos, UCUsuarios ucUsuario)
+        private UCUsuarios _ucUsuarios;
+        private UCAdministracion _ucAdministracion;
+
+        public MainWindow(UCArticulos ucArticulos, UCUsuarios uCUsuarios, UCAdministracion uCAdministracion)
         {
             //Login ventanaLogin
             InitializeComponent();
             _ucArticulos = ucArticulos;
-            _ucUsuario = ucUsuario;
+            _ucUsuarios = uCUsuarios;
+            _ucAdministracion = uCAdministracion;
+
             //_ventanaLogin = ventanaLogin;
         }
 
@@ -45,7 +49,8 @@ namespace di.proyecto.clase._2025
             if (hmi.Tag != null)
             {
                 etiqueta = hmi.Tag.ToString();
-            } else
+            }
+            else
             {
                 etiqueta = string.Empty;
             }
@@ -55,8 +60,11 @@ namespace di.proyecto.clase._2025
                 case "Articulos":
                     hamMenuPrincipal.Content = _ucArticulos;
                     break;
-                case "Usuarios":
-                    hamMenuPrincipal.Content = _ucUsuario;
+                //case "Informacion":
+                //hamMenuPrincipal.Content = _ucUsuarios;
+                //break;
+                case "Administracion":
+                    hamMenuPrincipal.Content = _ucAdministracion;
                     break;
                 default:
                     break;
